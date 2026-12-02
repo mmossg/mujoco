@@ -15,7 +15,7 @@
       "label": "windows-2025-msvc-ninja",
       "cmake_args": "-G Ninja -DCMAKE_C_COMPILER:STRING=cl -DCMAKE_CXX_COMPILER:STRING=cl -DCMAKE_SYSTEM_VERSION=10.0.26100.0",
       "tmpdir": "C:/Temp",
-      "ccache": false,
+      "ccache": true,
       "tier": "core"
     }
   ],

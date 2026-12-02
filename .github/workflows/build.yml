@@ -157,7 +157,7 @@ jobs:
       with:
         key: ${{ matrix.label }}-mujoco
         max-size: ${{ contains(matrix.cmake_args, 'MUJOCO_BUILD_STUDIO:BOOL=ON') && '300M' || '150M' }}
-        save: ${{ github.ref_name == 'main' }}
+        save: true
 
     - name: Cache external dependencies
       if: github.ref_name == 'main'
