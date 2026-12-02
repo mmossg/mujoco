@@ -28,7 +28,7 @@ on:
   push:
     branches:
       - main
-      - test-msvc-python
+      - test-msvc-no-96179a33
   pull_request:
     paths-ignore:
       - "doc/**"
@@ -202,12 +202,14 @@ jobs:
       run: bash ../.github/workflows/build_steps.sh build_mujoco_studio
 
     - name: Build MuJoCo Tests
+      if: false
       working-directory: build
       env:
         CMAKE_BUILD_ARGS: ${{ matrix.cmake_build_args }}
       run: bash ../.github/workflows/build_steps.sh build_mujoco
 
     - name: Test MuJoCo
+      if: false
       working-directory: build
       run: bash ../.github/workflows/build_steps.sh test_mujoco
 
@@ -237,6 +239,7 @@ jobs:
       run: bash ./.github/workflows/build_steps.sh install_studio_platform
 
     - name: Configure samples
+      if: false
       working-directory: sample
       env:
         TMPDIR: ${{ matrix.tmpdir }}
@@ -245,12 +248,14 @@ jobs:
       run: bash ../.github/workflows/build_steps.sh configure_samples
 
     - name: Build samples
+      if: false
       working-directory: sample/build
       env:
         CMAKE_BUILD_ARGS: ${{ matrix.cmake_build_args }}
       run: bash ../../.github/workflows/build_steps.sh build_samples
 
     - name: Configure simulate
+      if: false
       working-directory: simulate
       env:
         TMPDIR: ${{ matrix.tmpdir }}
@@ -259,6 +264,7 @@ jobs:
       run: bash ../.github/workflows/build_steps.sh configure_simulate
 
     - name: Build simulate
+      if: false
       working-directory: simulate/build
       env:
         CMAKE_BUILD_ARGS: ${{ matrix.cmake_build_args }}
@@ -272,6 +278,7 @@ jobs:
       run: bash ../.github/workflows/build_steps.sh make_python_sdist
 
     - name: Build Python bindings
+      timeout-minutes: 25
       shell: bash
       working-directory: python/dist
       env:

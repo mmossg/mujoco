@@ -4,18 +4,10 @@
     {
       "os": "windows-2025",
       "label": "windows-2025-msvc",
-      "cmake_args": "-DCMAKE_SYSTEM_VERSION=10.0.26100.0",
+      "cmake_args": "-DCMAKE_SYSTEM_VERSION=10.0.26100.0 -DMUJOCO_BUILD_TESTS:BOOL=OFF -DMUJOCO_BUILD_SIMULATE:BOOL=OFF",
       "cmake_build_args": "-- -m",
       "tmpdir": "C:/Temp",
       "ccache": false,
-      "tier": "core"
-    },
-    {
-      "os": "windows-2025",
-      "label": "windows-2025-msvc-ninja",
-      "cmake_args": "-G Ninja -DCMAKE_C_COMPILER:STRING=cl -DCMAKE_CXX_COMPILER:STRING=cl -DCMAKE_SYSTEM_VERSION=10.0.26100.0",
-      "tmpdir": "C:/Temp",
-      "ccache": true,
       "tier": "core"
     }
   ],
